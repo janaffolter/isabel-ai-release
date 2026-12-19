@@ -168,10 +168,13 @@ ISABEL AI is free to use with two presets. A license unlocks all eight.
 | | Presets | Largest photo processed at full size | Price |
 |---|---|---|---|
 | **Free** | Photo, fast and Video, general | 2 megapixels | Free |
-| **Licensed** | All eight presets | 5 megapixels | 9 €, one-time payment |
+| **Licensed** | All eight presets | No fixed limit: as large as your available memory allows | 9 €, one-time payment |
 
-Photos above the limit are reduced before processing (the page tells you when it will happen). A 5-megapixel photo is
-about 2600x1900 pixels.
+Photos above the limit are reduced before processing; the page tells you when it will happen and why. A 2-megapixel
+photo is about 1700x1200 pixels. With a license the limit follows the memory your container can use at that moment, so
+a bigger `mem_limit` (or a machine with more RAM) means larger photos. As a guide, a 6 GB container takes about 5
+megapixels with the 4x presets, and 16 GB takes about 17. The line at the end of the **Settings** section shows the
+memory available and the limit that applies to the preset you selected.
 
 A license is **lifetime** (no subscription) and covers **one installation**. There is no account and no sign-in.
 
@@ -225,13 +228,14 @@ Settings are environment variables, set in your compose file (`environment:`) or
 | `RETENTION_DAYS` | 10 | Days after which results are deleted. |
 | `ORIGINAL_TTL_HOURS` | 24 | Hours after which an abandoned original is deleted. |
 | `MAX_UPLOAD_MB` | 200 | Maximum upload size. |
-| `MAX_INPUT_PIXELS` | not set | Photos above this many pixels are reduced before processing. Not set means 2,000,000 (free) or 5,000,000 (with a license). Setting it overrides both. Memory use at 4x is about 0.9 GB per input megapixel, so raise `mem_limit` along with it, and expect processing time to grow with the pixel count. |
+| `MAX_INPUT_PIXELS` | not set | Upper limit, in pixels, for the size of a photo processed at full size. Not set means 2,000,000 in the free edition and no fixed limit with a license (the available memory decides). When set, it applies to both editions, and the available memory can still lower it. |
+| `MEMORY_LIMIT_MB` | not set | Memory limit in MB. You only need it when the limit cannot be read from inside the container (for example a limit set on a parent cgroup). The limit set with `mem_limit` or `--memory` is detected automatically. |
 | `MAX_VIDEO_SECONDS` | 20 | Maximum video length. |
 | `MAX_VIDEO_PIXELS` | 921600 | Maximum pixels per video frame (1280x720). |
 | `ISABEL_LICENSE_KEY` | empty | Your license key (alternative to pasting it in the page). |
 
 The container's port is 7860. To publish another port, change the left side of the mapping, for example `"8080:7860"`.
-Memory is limited with `mem_limit` in the compose file (`--memory` with `docker run`).
+Memory is limited with `mem_limit` in the compose file (`--memory` with `docker run`). With a license, the size of the photos you can process grows with that limit.
 
 ## Performance
 
@@ -255,7 +259,7 @@ used. After the first run of each model the page shows an estimate of the time n
 | The page does not open right after starting | Give the container up to a minute, then check `docker logs isabel-ai`. |
 | Permission errors on `./data` | Run the container as your own user (`user: "1000:1000"`, with the values from `id -u` and `id -g`) and create the folder first with `mkdir -p data`. |
 | Port 7860 is already in use | Change the left side of the port mapping, for example `"8080:7860"`, and open <http://localhost:8080>. |
-| A large photo comes out smaller than expected | Photos above the limit (2 megapixels, or 5 with a license) are reduced first. You can raise `MAX_INPUT_PIXELS`, together with `mem_limit`. |
+| A large photo comes out smaller than expected | Photos above the limit are reduced first: 2 megapixels in the free edition, and with a license as much as the available memory allows. The page names the reason. Raise `mem_limit` to allow larger photos. With **Tile size** 0 the quality presets need far more memory, so use a tile size above 0 for large photos. If the limit seems too generous for your system, set `MEMORY_LIMIT_MB`. |
 | The video is refused | Videos are limited by `MAX_VIDEO_SECONDS` and `MAX_VIDEO_PIXELS`. Trim or downscale the clip, or raise the limits. |
 | The container runs out of memory | Lower **Tile size**, or raise `mem_limit`. |
 | The key says it was issued for another installation | The Install ID changed (for example a new data folder). Send your current Install ID to the author to receive a matching key. |
