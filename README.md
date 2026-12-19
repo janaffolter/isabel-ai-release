@@ -168,7 +168,7 @@ ISABEL AI is free to use with two presets. A license unlocks all eight.
 | | Presets | Largest photo processed at full size | Price |
 |---|---|---|---|
 | **Free** | Photo, fast and Video, general | 2 megapixels | Free |
-| **Licensed** | All eight presets | 5 megapixels | 9 USD, one-time payment |
+| **Licensed** | All eight presets | 5 megapixels | 9 €, one-time payment |
 
 Photos above the limit are reduced before processing (the page tells you when it will happen). A 5-megapixel photo is
 about 2600x1900 pixels.
@@ -199,19 +199,20 @@ to receive a key for it.
 
 ## How to purchase a license
 
-The license costs **9 USD** (one-time payment) and will be offered through a secure **Stripe** merchant link.
+The license costs **9 €** (one-time payment, lifetime, one installation) and is paid through a secure **Stripe**
+payment page.
 
-**This online purchase link is still work in progress.** For now, anyone interested can contact the author directly by
-email:
+1. Open the **License** section of the page and copy your **Install ID**.
+2. Click **Get a 9€ license key using Stripe payment.** (or [use this link](https://buy.stripe.com/7sYdR8eUyg9ah0B6JK3wQ00)) and pay.
+3. Send your Install ID and the email address you want the license registered to, by email:
+   - **To:** jan.affolter@gmail.com
+   - **Subject:** `ISABEL-AI : Request for license.`
 
-- **To:** jan.affolter@gmail.com
-- **Subject:** `ISABEL-AI : Request for license.`
-- **In the message:** your Install ID (License section of the page) and the email address you want the license
-  registered to.
+   [Send the request by email](mailto:jan.affolter@gmail.com?subject=ISABEL-AI%20%3A%20Request%20for%20license.)
+4. You receive your license key by email. Paste it in the **License** section and click **Activate**.
 
-[Send the request by email](mailto:jan.affolter@gmail.com?subject=ISABEL-AI%20%3A%20Request%20for%20license.)
-
-You will receive the payment instructions, then your license key.
+Licenses are issued by hand for now, so allow a little time for the reply. The **Contact the author** button in the
+License section shows the same email address.
 
 ## Configuration
 
