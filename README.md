@@ -143,21 +143,27 @@ Good to know:
 
 - **Upload original** removes the loaded file and clears the results so you can start with another file. Your settings
   are kept.
+- **Saved results** (a section under **Processing**) lists every result in `data/output` with a download link for each
+  file, and can prepare a ZIP of all of them. Your browser cannot open folders on your computer, so to move results
+  elsewhere either download them here or copy them from the `data/output` folder next to your `docker-compose.yml`.
 - **Reset** restores the defaults of the current preset and clears the page.
 - **Use saved settings** loads a settings file back into the controls and selects its preset.
 - You can press **Enhance** again on the same original with other settings without uploading it again.
 - **Tile size** splits large images into tiles so they fit in memory. Smaller tiles use less memory; `0` disables tiling.
 - Jobs run one at a time; up to four more can wait in the queue.
-- Photos larger than 2 megapixels (5 with a license) are reduced before processing by default, and videos are limited to 20 seconds and
-  1280x720. See [Configuration](#configuration) to change these limits.
+- Photos larger than 2 megapixels are reduced before processing in the free edition (with a license the limit follows the
+  memory your container has), and videos are limited to 20 seconds and 1280x720. See [Configuration](#configuration) to change these limits.
 
 ## Your files and privacy
 
 - Your images and videos are processed inside the container on your computer. They are not uploaded anywhere.
 - **Results** are kept in `./data/output` for 10 days and then deleted automatically. Each result is saved with its
   settings file.
-- **The loaded original** stays available so you can process it again. It is deleted when you click **Upload original**
-  or **Reset**, when you close or reload the page, and in any case after 24 hours.
+- **The loaded original** is kept in `./data/input` so you can process it again. It is deleted when you click
+  **Upload original** or **Reset**, and when you close or reload the page after a job has completed with it.
+- **A job that did not complete** (cancelled, failed, or the container stopped) does not lose your file: the original
+  stays in `./data/input` for 10 days, and the next time you open the page, or after a restart, it is loaded again as
+  the original, ready to be processed. If several are waiting, the newest is loaded.
 - Temporary video frames are deleted as soon as a job ends.
 - Anonymous usage analytics are switched off.
 
