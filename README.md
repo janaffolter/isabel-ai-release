@@ -148,7 +148,7 @@ Good to know:
 - You can press **Enhance** again on the same original with other settings without uploading it again.
 - **Tile size** splits large images into tiles so they fit in memory. Smaller tiles use less memory; `0` disables tiling.
 - Jobs run one at a time; up to four more can wait in the queue.
-- Photos larger than 2 megapixels are reduced before processing by default, and videos are limited to 20 seconds and
+- Photos larger than 2 megapixels (5 with a license) are reduced before processing by default, and videos are limited to 20 seconds and
   1280x720. See [Configuration](#configuration) to change these limits.
 
 ## Your files and privacy
@@ -165,10 +165,13 @@ Good to know:
 
 ISABEL AI is free to use with two presets. A license unlocks all eight.
 
-| | Presets | Price |
-|---|---|---|
-| **Free** | Photo, fast and Video, general | Free |
-| **Licensed** | All eight presets | 9 USD, one-time payment |
+| | Presets | Largest photo processed at full size | Price |
+|---|---|---|---|
+| **Free** | Photo, fast and Video, general | 2 megapixels | Free |
+| **Licensed** | All eight presets | 5 megapixels | 9 USD, one-time payment |
+
+Photos above the limit are reduced before processing (the page tells you when it will happen). A 5-megapixel photo is
+about 2600x1900 pixels.
 
 A license is **lifetime** (no subscription) and covers **one installation**. There is no account and no sign-in.
 
@@ -221,7 +224,7 @@ Settings are environment variables, set in your compose file (`environment:`) or
 | `RETENTION_DAYS` | 10 | Days after which results are deleted. |
 | `ORIGINAL_TTL_HOURS` | 24 | Hours after which an abandoned original is deleted. |
 | `MAX_UPLOAD_MB` | 200 | Maximum upload size. |
-| `MAX_INPUT_PIXELS` | 2000000 | Photos above this many pixels are reduced before processing. Raise it for large photos (processing time grows with the pixel count). |
+| `MAX_INPUT_PIXELS` | not set | Photos above this many pixels are reduced before processing. Not set means 2,000,000 (free) or 5,000,000 (with a license). Setting it overrides both. Memory use at 4x is about 0.9 GB per input megapixel, so raise `mem_limit` along with it, and expect processing time to grow with the pixel count. |
 | `MAX_VIDEO_SECONDS` | 20 | Maximum video length. |
 | `MAX_VIDEO_PIXELS` | 921600 | Maximum pixels per video frame (1280x720). |
 | `ISABEL_LICENSE_KEY` | empty | Your license key (alternative to pasting it in the page). |
@@ -251,7 +254,7 @@ used. After the first run of each model the page shows an estimate of the time n
 | The page does not open right after starting | Give the container up to a minute, then check `docker logs isabel-ai`. |
 | Permission errors on `./data` | Run the container as your own user (`user: "1000:1000"`, with the values from `id -u` and `id -g`) and create the folder first with `mkdir -p data`. |
 | Port 7860 is already in use | Change the left side of the port mapping, for example `"8080:7860"`, and open <http://localhost:8080>. |
-| A large photo comes out smaller than expected | Photos above `MAX_INPUT_PIXELS` (2 megapixels by default) are reduced first. Raise the value. |
+| A large photo comes out smaller than expected | Photos above the limit (2 megapixels, or 5 with a license) are reduced first. You can raise `MAX_INPUT_PIXELS`, together with `mem_limit`. |
 | The video is refused | Videos are limited by `MAX_VIDEO_SECONDS` and `MAX_VIDEO_PIXELS`. Trim or downscale the clip, or raise the limits. |
 | The container runs out of memory | Lower **Tile size**, or raise `mem_limit`. |
 | The key says it was issued for another installation | The Install ID changed (for example a new data folder). Send your current Install ID to the author to receive a matching key. |
